@@ -1,0 +1,32 @@
+package com.selenium.factory;
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import com.selenium.base.BaseTest;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class DriverFactory {
+
+    public static void initializeDriver() {
+
+        WebDriverManager.chromedriver().setup();
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        BaseTest.setDriver(driver);
+    }
+
+    public static void quitDriver() {
+
+        if (BaseTest.getDriver() != null) {
+            BaseTest.getDriver().quit();
+        }
+    }
+}
