@@ -27,17 +27,20 @@ pipeline {
         }
     }
 
-    post {
+   post {
 
     always {
+
         publishHTML([
-            allowMissing: false,
+            allowMissing: true,
             alwaysLinkToLastBuild: true,
             keepAll: true,
             reportDir: 'reports',
             reportFiles: 'ExtentReport.html',
             reportName: 'Extent Report'
         ])
+
+        echo 'Pipeline Execution Completed'
     }
 
     success {
@@ -47,5 +50,6 @@ pipeline {
     failure {
         echo 'Build Failed'
     }
+}
 }
 }
