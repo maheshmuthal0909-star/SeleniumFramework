@@ -10,7 +10,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/maheshmuthal0909-star/SeleniumFramework.git'
+                    url: 'https://github.com/maheshmuthal0909-star/SeleniumFramework.git'
             }
         }
 
@@ -27,28 +27,26 @@ pipeline {
         }
     }
 
-   post {
+    post {
+        always {
+            publishHTML([
+                allowMissing: true,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'reports',
+                reportFiles: 'ExtentReport.html',
+                reportName: 'Extent Report'
+            ])
 
-    always {
+            echo 'Pipeline Execution Completed'
+        }
 
-        publishHTML([
-            allowMissing: true,
-            alwaysLinkToLastBuild: true,
-            keepAll: true,
-            reportDir: 'reports',
-            reportFiles: 'ExtentReport.html',
-            reportName: 'Extent Report'
-        ])
+        success {
+            echo 'Build Successful'
+        }
 
-        echo 'Pipeline Execution Completed'
+        failure {
+            echo 'Build Failed'
+        }
     }
-
-    success {
-        echo 'Build Successful'
-    }
-
-    failure {
-        echo 'Build Failed'
-    }
-}
 }
