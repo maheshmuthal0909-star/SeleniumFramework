@@ -1,63 +1,39 @@
 
-
-import java.time.Duration;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-
-import com.selenium.base.BaseTest;
-import com.selenium.utils.ConfigReader;
-
-import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class DriverFactory {
 
-    public static void initializeDriver(String browser) {
+    private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
-        System.out.println("Browser from TestNG : " + browser);
+    public static void initDriver(String browser) {
 
-        WebDriver driver = null;
+        if (browser.equalsIgnoreCase("chrome")) {
 
-        switch (browser.toLowerCase()) {
+            driver.set(new ChromeDriver());
 
-        case "chrome":
-            WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
-            break;
+        } else if (browser.equalsIgnoreCase("edge")) {
 
-        case "edge":
-            WebDriverManager.edgedriver().setup();
-            driver = new EdgeDriver();
-            break;
+            driver.set(new EdgeDriver());
 
-        case "firefox":
-            WebDriverManager.firefoxdriver().setup();
-            driver = new FirefoxDriver();
-            break;
+        } else {
 
-        default:
-            throw new RuntimeException(
-                    "Unsupported Browser : " + browser);
+            throw new IllegalArgumentException("Browser not supported : " + browser);
         }
 
-        driver.manage().window().maximize();
+        getDriver().manage().window().maximize();
+    }
 
-        driver.manage().timeouts().implicitlyWait(
-                Duration.ofSeconds(
-                        Integer.parseInt(
-                                ConfigReader.getProperty("implicitWait"))));
-
-        BaseTest.setDriver(driver);
+    public static WebDriver getDriver() {
+        return driver.get();
     }
 
     public static void quitDriver() {
 
-        if (BaseTest.getDriver() != null) {
-
-            BaseTest.getDriver().quit();
-            BaseTest.setDriver(null);
+        if (getDriver() != null) {
+            getDriver().quit();
+            driver.remove();
         }
     }
 }
