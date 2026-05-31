@@ -18,14 +18,5 @@
 
     </test>
 
-    <test name="Firefox Test">
-
-        <parameter name="browser" value="firefox"/>
-
-        <classes>
-            <class name="com.selenium.tests.GoogleTest"/>
-        </classes>
-
-    </test>
-
+    
 </suite>

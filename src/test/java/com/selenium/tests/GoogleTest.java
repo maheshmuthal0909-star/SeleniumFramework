@@ -15,7 +15,7 @@ import com.selenium.utils.ConfigReader;
 import com.selenium.utils.LoggerUtil;
 
 public class GoogleTest extends BaseTest {
-
+//added by mahesh
     @Parameters("browser")
     @BeforeMethod
     public void setup(@Optional("chrome") String browser) {
