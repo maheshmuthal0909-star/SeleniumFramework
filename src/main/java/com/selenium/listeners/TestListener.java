@@ -26,29 +26,6 @@ public class TestListener implements ITestListener {
     public void onTestSuccess(ITestResult result) {
 
         test.pass("Test Passed");
-
-        // Screenshot only for Selenium tests
-        if (!(result.getInstance() instanceof BaseTest)) {
-            return;
-        }
-
-        try {
-
-            if (BaseTest.getDriver() != null) {
-
-                String path = ScreenshotUtil.captureScreenshot(
-                        BaseTest.getDriver(),
-                        result.getMethod().getMethodName());
-
-                if (path != null) {
-                    test.addScreenCaptureFromPath("../" + path);
-                }
-            }
-
-        } catch (Exception e) {
-
-            e.printStackTrace();
-        }
     }
 
     @Override
@@ -56,7 +33,6 @@ public class TestListener implements ITestListener {
 
         test.fail(result.getThrowable());
 
-        // Screenshot only for Selenium tests
         if (!(result.getInstance() instanceof BaseTest)) {
             return;
         }
@@ -65,12 +41,15 @@ public class TestListener implements ITestListener {
 
             if (BaseTest.getDriver() != null) {
 
-                String path = ScreenshotUtil.captureScreenshot(
-                        BaseTest.getDriver(),
-                        result.getMethod().getMethodName());
+                String path =
+                        ScreenshotUtil.captureScreenshot(
+                                result.getMethod()
+                                        .getMethodName());
 
                 if (path != null) {
-                    test.addScreenCaptureFromPath("../" + path);
+
+                    test.addScreenCaptureFromPath(
+                            "../" + path);
                 }
             }
 

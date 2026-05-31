@@ -5,6 +5,14 @@ pipeline {
         maven 'Maven3'
     }
 
+    parameters {
+        choice(
+            name: 'BROWSER',
+            choices: ['chrome', 'edge', 'firefox'],
+            description: 'Select Browser'
+        )
+    }
+
     stages {
 
         stage('Checkout') {
@@ -22,7 +30,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                bat "mvn test -Dbrowser=%BROWSER%"
             }
         }
     }

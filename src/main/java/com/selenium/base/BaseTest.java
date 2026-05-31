@@ -34,7 +34,13 @@ public class BaseTest {
     public void setup(
             @Optional("chrome") String browser) {
 
-        DriverFactory.initializeDriver(browser);
+        String browserName =
+                System.getProperty(
+                        "browser",
+                        browser);
+
+        DriverFactory.initializeDriver(
+                browserName);
     }
 
     @AfterMethod
