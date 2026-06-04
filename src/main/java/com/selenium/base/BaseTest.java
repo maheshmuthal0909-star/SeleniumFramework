@@ -7,6 +7,9 @@ import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
 import com.selenium.factory.DriverFactory;
+import com.selenium.pages.LoginPage;
+import com.selenium.utils.ConfigReader;
+import com.selenium.utils.WaitUtils;
 
 public class BaseTest {
 
@@ -34,17 +37,29 @@ public class BaseTest {
     public void setup(
             @Optional("chrome") String browser) {
 
-        String browserName =
-                System.getProperty(
-                        "browser",
-                        browser);
-
         DriverFactory.initializeDriver(
-                browserName);
+                browser);
+    }
+
+    protected void loginToOrangeHRM() {
+
+        getDriver().get(
+                ConfigReader.getProperty(
+                        "url"));
+
+        LoginPage loginPage =
+                new LoginPage(
+                        getDriver());
+
+        loginPage.login(
+                "Admin",
+                "admin123");
     }
 
     @AfterMethod
     public void tearDown() {
+
+        WaitUtils.waitForSeconds(10);
 
         DriverFactory.quitDriver();
     }

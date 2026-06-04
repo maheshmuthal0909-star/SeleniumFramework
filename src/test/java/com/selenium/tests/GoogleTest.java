@@ -10,14 +10,14 @@ import com.selenium.utils.LoggerUtil;
 public class GoogleTest extends BaseTest {
 
     @Test
-    public void verifyGoogleTitle() {
+    public void verifyGoogleTitle() throws InterruptedException {
 
         LoggerUtil.logger.info(
                 "Opening Google URL");
 
         BaseTest.getDriver().get(
                 ConfigReader.getProperty("url"));
-
+        Thread.sleep(10000);
         String title =
                 BaseTest.getDriver().getTitle();
 
@@ -28,9 +28,9 @@ public class GoogleTest extends BaseTest {
                 "Title : " + title);
 
         Assert.assertTrue(
-                title.contains("Google"));
+                title.contains("OrangeHRM"));
 
         LoggerUtil.logger.info(
-                "Google Title Validation Passed");
+                "OrangeHRM Title Validation Passed");
     }
 }
