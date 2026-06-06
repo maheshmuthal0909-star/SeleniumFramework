@@ -2,7 +2,6 @@ package com.selenium.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 
 import com.selenium.utils.WaitUtils;
 
@@ -30,51 +29,48 @@ public class AddUserPage {
     public void enterUsername(
             String username) {
 
-        WebElement user =
-                driver.findElement(usernameField);
-
         WaitUtils.waitForVisibility(
                 driver,
-                user);
-
-        user.sendKeys(username);
+                usernameField)
+                .sendKeys(username);
     }
 
     public void enterPassword(
             String password) {
 
-        WebElement pass =
-                driver.findElement(passwordField);
-
         WaitUtils.waitForVisibility(
                 driver,
-                pass);
-
-        pass.sendKeys(password);
+                passwordField)
+                .sendKeys(password);
     }
 
     public void enterConfirmPassword(
             String password) {
 
-        WebElement confirm =
-                driver.findElement(confirmPasswordField);
-
         WaitUtils.waitForVisibility(
                 driver,
-                confirm);
-
-        confirm.sendKeys(password);
+                confirmPasswordField)
+                .sendKeys(password);
     }
 
     public void clickSave() {
 
-        WebElement save =
-                driver.findElement(saveButton);
-
         WaitUtils.waitForClickability(
                 driver,
-                save);
+                saveButton)
+                .click();
+    }
 
-        save.click();
+    public void addUser(
+            String username,
+            String password) {
+
+        enterUsername(username);
+
+        enterPassword(password);
+
+        enterConfirmPassword(password);
+
+        clickSave();
     }
 }

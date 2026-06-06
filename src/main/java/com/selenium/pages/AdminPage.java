@@ -3,61 +3,51 @@ package com.selenium.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import com.selenium.utils.WaitUtils;
+
 public class AdminPage {
 
-    WebDriver driver;
+	WebDriver driver;
 
-    public AdminPage(WebDriver driver) {
+	public AdminPage(WebDriver driver) {
 
-        this.driver = driver;
-    }
+		this.driver = driver;
+	}
 
-    private By adminMenu =
-            By.xpath("//span[text()='Admin']");
+	private By adminMenu = By.xpath("//span[text()='Admin']");
 
-    private By usernameField =
-            By.xpath("(//input[@class='oxd-input oxd-input--active'])[2]");
+	private By usernameField = By.xpath("(//input[@class='oxd-input oxd-input--active'])[2]");
 
-    private By searchButton =
-            By.xpath("//button[@type='submit']");
+	private By searchButton = By.xpath("//button[@type='submit']");
 
-    private By addButton =
-            By.xpath("//button[contains(.,'Add')]");
+	private By addButton = By.xpath("//button[contains(.,'Add')]");
 
-    public void clickAdmin() {
+	public void clickAdmin() {
 
-        driver.findElement(
-                adminMenu).click();
-    }
+		WaitUtils.waitForClickability(driver, adminMenu).click();
+	}
 
-    public void enterUsername(
-            String username) {
+	public void enterUsername(String username) {
 
-        driver.findElement(
-                usernameField).clear();
+		WaitUtils.waitForVisibility(driver, usernameField).clear();
 
-        driver.findElement(
-                usernameField).sendKeys(
-                        username);
-    }
+		WaitUtils.waitForVisibility(driver, usernameField).sendKeys(username);
+	}
 
-    public void clickSearch() {
+	public void clickSearch() {
 
-        driver.findElement(
-                searchButton).click();
-    }
+		WaitUtils.waitForClickability(driver, searchButton).click();
+	}
 
-    public void clickAddButton() {
+	public void clickAddButton() {
 
-        driver.findElement(
-                addButton).click();
-    }
+		WaitUtils.clickUsingActions(driver, addButton);
+	}
 
-    public void searchUser(
-            String username) {
+	public void searchUser(String username) {
 
-        enterUsername(username);
+		enterUsername(username);
 
-        clickSearch();
-    }
+		clickSearch();
+	}
 }

@@ -1,6 +1,9 @@
 package com.selenium.base;
 
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
@@ -57,7 +60,33 @@ public class BaseTest {
     }
 
     @AfterMethod
-    public void tearDown() {
+    public void tearDown(
+            ITestResult result) {
+
+        if (result.getStatus()
+                == ITestResult.FAILURE) {
+
+            System.out.println(
+                    "TEST FAILED : "
+                            + result.getName());
+
+            System.out.println(
+                    "ERROR : "
+                            + result.getThrowable());
+
+            try {
+
+                TakesScreenshot screenshot =
+                        (TakesScreenshot) getDriver();
+
+                screenshot.getScreenshotAs(
+                        OutputType.FILE);
+
+            } catch (Exception e) {
+
+                e.printStackTrace();
+            }
+        }
 
         WaitUtils.waitForSeconds(10);
 
